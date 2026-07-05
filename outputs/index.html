@@ -1,0 +1,202 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeanGain Workout</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23117c63'/%3E%3Ctext x='32' y='39' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='white'%3ELG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">LG</div>
+          <div>
+            <h1>LeanGain Workout</h1>
+            <p>แผนออกกำลังกายเพิ่มกล้ามสำหรับคนผอม ใช้ dataset จริง 1,324 ท่า</p>
+          </div>
+        </div>
+        <div class="status-line" aria-live="polite">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">กำลังโหลดข้อมูลท่าฝึก</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="dashboard">
+        <aside class="panel controls">
+          <div class="panel-head">
+            <h2>ตั้งค่าโปรแกรม</h2>
+            <p>เลือกให้ตรงชีวิตจริงก่อน แล้วค่อยเพิ่มน้ำหนักหรือจำนวนครั้งทีละน้อยทุกสัปดาห์</p>
+          </div>
+          <form id="settingsForm" class="form">
+            <div class="field">
+              <label for="weightInput">น้ำหนักตัวตอนนี้</label>
+              <input id="weightInput" type="number" min="35" max="140" step="1" value="55" />
+            </div>
+            <div class="field">
+              <label>ระดับ</label>
+              <div class="segmented" role="group" aria-label="ระดับ">
+                <button type="button" class="chip-button active" data-level="beginner">เริ่มต้น</button>
+                <button type="button" class="chip-button" data-level="intermediate">กลาง</button>
+                <button type="button" class="chip-button" data-level="advanced">หนัก</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="daysSelect">วันฝึกต่อสัปดาห์</label>
+              <select id="daysSelect">
+                <option value="3">3 วัน</option>
+                <option value="4" selected>4 วัน</option>
+                <option value="5">5 วัน</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="equipmentSelect">อุปกรณ์ที่มี</label>
+              <select id="equipmentSelect">
+                <option value="home">ที่บ้าน</option>
+                <option value="calisthenics">คาลิสเทนิกส์</option>
+                <option value="dumbbell" selected>ดัมเบล</option>
+                <option value="gym">ฟิตเนส</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="focusSelect">โฟกัสหลัก</label>
+              <select id="focusSelect">
+                <option value="full" selected>เพิ่มกล้ามทั้งตัว</option>
+                <option value="upper">อก หลัง ไหล่ แขน</option>
+                <option value="legs">ขา สะโพก แกนกลาง</option>
+              </select>
+            </div>
+            <button class="primary-btn" type="submit">สร้างแผนฝึกใหม่</button>
+            <button class="ghost-btn" type="button" id="randomizeBtn">สุ่มท่าทดแทน</button>
+          </form>
+        </aside>
+
+        <section class="content">
+          <div class="overview">
+            <section class="panel today">
+              <div class="today-copy">
+                <div>
+                  <p class="eyebrow">วันนี้ควรฝึกแบบเน้นคุณภาพ</p>
+                  <h2 id="todayTitle">Full Body Hypertrophy</h2>
+                  <p id="todayText">เริ่มจาก compound movement ก่อน แล้วตามด้วยท่าเสริม กล้ามขึ้นจากการฝึกสม่ำเสมอ พักพอ และกินเกินนิดหน่อย</p>
+                </div>
+                <div class="stats">
+                  <div class="stat"><strong id="planDays">4</strong><span>วันต่อสัปดาห์</span></div>
+                  <div class="stat"><strong id="planSets">14</strong><span>เซ็ตโดยประมาณ</span></div>
+                  <div class="stat"><strong id="planReps">8-12</strong><span>ครั้งต่อเซ็ต</span></div>
+                </div>
+              </div>
+              <div class="today-media">
+                <img id="heroImage" alt="ตัวอย่างท่าออกกำลังกาย" />
+              </div>
+            </section>
+
+            <section class="panel nutrition">
+              <div>
+                <h2>เป้าหมายเพิ่มน้ำหนัก</h2>
+                <p class="note">สำหรับคนผอม ให้เริ่มจากเพิ่มอาหารวันละเล็กน้อยและคุมโปรตีนให้ถึงก่อน ไม่ต้องรีบเพิ่ม volume ฝึกจนพักไม่ทัน</p>
+              </div>
+              <div class="nutrition-grid">
+                <div class="metric">
+                  <b id="proteinMetric">88 g</b>
+                  <span>โปรตีนต่อวัน</span>
+                </div>
+                <div class="metric">
+                  <b id="calorieMetric">+250</b>
+                  <span>แคลอรีเกินต่อวัน</span>
+                </div>
+                <div class="metric">
+                  <b>7-9 h</b>
+                  <span>นอนต่อคืน</span>
+                </div>
+                <div class="metric">
+                  <b>1-2</b>
+                  <span>ครั้งที่เพิ่มต่อเซ็ตเมื่อไหว</span>
+                </div>
+              </div>
+              <p class="note">ข้อมูลนี้เป็นแนวทางทั่วไป ถ้ามีโรคประจำตัว เจ็บข้อ หรือมีประวัติบาดเจ็บ ควรปรึกษาผู้เชี่ยวชาญก่อนเพิ่มความหนัก</p>
+            </section>
+          </div>
+
+          <section class="panel workout-panel">
+            <div class="section-title">
+              <div>
+                <h2>แผนฝึกวันนี้</h2>
+                <p id="planSummary">เลือก 5 ท่า ฝึก 3-4 เซ็ต พัก 90-150 วินาที</p>
+              </div>
+              <button class="ghost-btn" type="button" id="completeWorkoutBtn">บันทึกวันนี้</button>
+            </div>
+            <div id="exerciseList" class="exercise-list"></div>
+          </section>
+
+          <section class="panel library">
+            <div class="section-title">
+              <div>
+                <h2>คลังท่าฝึก</h2>
+                <p>ค้นหาและเปิดดู GIF เพื่อเช็กฟอร์มก่อนเล่นจริง</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="field">
+                <input id="searchInput" placeholder="ค้นหาชื่อท่า เช่น squat, curl, press" />
+              </div>
+              <div class="field">
+                <select id="categoryFilter"><option value="">ทุกส่วนร่างกาย</option></select>
+              </div>
+              <div class="field">
+                <select id="equipmentFilter"><option value="">ทุกอุปกรณ์</option></select>
+              </div>
+              <div class="field">
+                <select id="favoriteFilter">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="favorites">เฉพาะที่ชอบ</option>
+                </select>
+              </div>
+            </div>
+            <div id="cards" class="cards"></div>
+          </section>
+
+          <section class="panel log">
+            <div class="section-title">
+              <div>
+                <h2>ประวัติฝึก</h2>
+                <p>เก็บใน browser เครื่องนี้ เพื่อช่วยให้กลับมาฝึกต่อได้ง่าย</p>
+              </div>
+              <button class="danger-btn" type="button" id="clearLogBtn">ล้างประวัติ</button>
+            </div>
+            <div id="logItems" class="log-items"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog">
+      <div class="dialog-grid">
+        <div class="dialog-media">
+          <img id="modalImage" alt="ภาพเคลื่อนไหวท่าออกกำลังกาย" />
+        </div>
+        <div class="dialog-copy">
+          <div class="section-title">
+            <div>
+              <p id="modalEyebrow" class="eyebrow"></p>
+              <h2 id="modalTitle"></h2>
+            </div>
+            <button class="icon-btn" type="button" id="closeModalBtn" aria-label="ปิด">×</button>
+          </div>
+          <div id="modalMeta" class="meta"></div>
+          <p id="modalInstructions" class="instructions"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
+
+
